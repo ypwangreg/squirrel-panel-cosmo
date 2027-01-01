@@ -17,10 +17,13 @@ obj      = $(patsubst %.c,$(1)/%.o,$(2))
 
 all: o/squirrel-panel.com
 
-o/squirrel-panel.com: o/cosmo/link/panel $(ASSETS) LICENSE
+o/squirrel-panel.com: o/cosmo/link/panel $(ASSETS) LICENSE o/pe_early
 	cp $< $@.tmp
 	find web data LICENSE -type f | LC_ALL=C sort | zip -q -X -9 $@.tmp -@
+	o/pe_early $@.tmp
 	mv -f $@.tmp $@
+o/pe_early: tools/pe_early.c
+	$(CC_NATIVE) -O2 -Wall -Wextra -o $@ $<
 o/cosmo/link/panel: $(call obj,o/cosmo,$(SRC) $(LIB))
 	@mkdir -p $(@D)
 	$(COSMO)/bin/cosmocc -o $@ $^

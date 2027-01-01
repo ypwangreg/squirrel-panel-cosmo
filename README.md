@@ -5,6 +5,10 @@ A settings panel for [Rime](https://rime.im) input methods. It is a port of
 to C and [Cosmopolitan Libc](https://github.com/jart/cosmopolitan): `squirrel-panel.com` is a single file of 2.4 MB, meant to
 run unchanged on Linux, macOS, Windows and the BSDs, on x86-64 and ARM64. The panel itself opens in your browser.
 
+![The panel in Chrome on LiberNT: a colour scheme chosen and saved](docs/libernt-panel.png)
+
+*The program running on [LiberNT](https://github.com/libernt/libernt), an open-source NT system, in a virtual machine.*
+
 | Input method | System | Settings file |
 |---|---|---|
 | Squirrel 鼠须管 | macOS | `squirrel.custom.yaml` |
@@ -62,9 +66,17 @@ session, or from another site, are refused. It ends by itself ten minutes after 
 | Linux x86-64 (Ubuntu) | everything below, with librime 1.10 and a real install of Rime Ice |
 | Linux x86-64 (Alpine, Debian 12, Fedora) | starts, reads the settings, serves the page (in containers) |
 | Linux ARM64 | starts and reads the settings (under qemu) |
-| macOS, Windows, BSD | **not tested.** The paths and commands for Squirrel and Weasel come from their sources |
+| LiberNT (NT, x86-64) | starts from `cmd`, opens the browser, serves the page to Chrome 159, writes `weasel.custom.yaml`, ends with Ctrl+C. Without Weasel, so deploying was not tried; package downloads neither |
+| Microsoft's Windows, macOS, BSD | **not tested.** The paths and commands for Squirrel and Weasel come from their sources |
 | Reload of a running fcitx5 or ibus | **not tested** |
 | Installing the grammar model (384 MB) | **not tested** from end to end |
+
+What it wrote on LiberNT, seen from `cmd`:
+
+![cmd on LiberNT: the folder and weasel.custom.yaml](docs/libernt-file.png)
+
+LiberNT looks for a program's Windows header in the first 64 KB only, and Cosmopolitan's linker puts it just behind them.
+`tools/pe_early.c` copies it to the front as the last step of the build.
 
 ## Build
 

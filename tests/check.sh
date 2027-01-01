@@ -5,9 +5,12 @@ P=${1:-o/squirrel-panel.com}; H=$(dirname "$0"); D=$(mktemp -d); PID=; BAD=0; N=
 trap '[ -n "$PID" ] && kill $PID 2>/dev/null; rm -rf "$D"' EXIT
 ok() { N=$((N + 1)); if [ "$1" -ne 0 ]; then BAD=$((BAD + 1)); echo "FAIL $2"; fi; }
 has() { case $1 in *"$2"*) ok 0;; *) ok 1 "$3: $(printf %.200s "$1")";; esac; }
+eq() { [ "$1" = "$2" ]; ok $? "$3: $1, not $2"; }
 mkdir "$D/u"; cp "$H"/ice/*.yaml "$D/u"
 run() { sh "$P" --frontend "${F:-ibus}" --user-dir "$D/u" "$@" 2>&1; }
 has "$(sh "$P" --version)" 2.0.5 version
+PE=$(od -An -tu4 -j60 -N4 "$P" | tr -d ' '); [ "$PE" -lt 65000 ]; ok $? "the PE header is at $PE: LiberNT looks at the first 64 KB"
+eq "$(dd if="$P" bs=1 skip="$PE" count=2 2>/dev/null)" PE "PE header"
 has "$(run --no-deploy --api /api/state '{}')" '"pageSize":5' state
 has "$(run --no-deploy --api /api/state '{"a":')" "bad JSON" "bad JSON"
 has "$(run --no-deploy --api /api/file/write '{"file":"../x.custom.yaml","text":"a: 1"}')" error "path outside"
@@ -16,7 +19,6 @@ run --no-deploy --no-browser > "$D/log" 2>&1 & PID=$!
 i=0; while ! grep -q 'http://127' "$D/log" && [ $i -lt 100 ]; do sleep 0.1; i=$((i + 1)); done
 U=$(sed -n 's/.*\(http:\/\/127[^ ]*\).*/\1/p' "$D/log" | head -1); C=${U#*#}; B=${U%%/#*}
 st() { curl -s -m 10 -o "$D/out" -w '%{http_code}' "$@"; }
-eq() { [ "$1" = "$2" ]; ok $? "$3: $1, not $2"; }
 eq "$(st "$B/")" 200 page; has "$(curl -sI -m 5 "$B/"; curl -s -D - -o /dev/null -m 5 "$B/")" "default-src 'none'" CSP
 eq "$(st "$B/nothing.js")" 404 "no such file"; eq "$(st --path-as-is "$B/../src/main.c")" 404 "path up"
 eq "$(st -d '{}' "$B/api/state")" 403 "no token"

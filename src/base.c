@@ -157,7 +157,8 @@ const char *write_file(const char *path, const void *data, size_t n) {
   }
   struct stat st;
   mode_t mode = stat(path, &st) ? 0644 : st.st_mode & 0777;
-  const char *tmp = fmt("%s/.sp-%s.tmp", dirname_of(path), basename_of(path));
+  // (no dot in front: on Windows a file made with one is hidden, and stays so under its new name)
+  const char *tmp = fmt("%s/sp-%s.tmp", dirname_of(path), basename_of(path));
   int fd = open(tmp, O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC, mode);
   if (fd < 0) return oserr("write", path);
   const char *p = data; size_t left = n;
