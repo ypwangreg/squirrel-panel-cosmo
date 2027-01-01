@@ -1,6 +1,6 @@
 # The released squirrel-panel.com on real macOS, with the real Squirrel.
 name: macOS
-on: { workflow_dispatch: , push: { branches: [macos] } }
+on: workflow_dispatch
 permissions: { contents: read }
 jobs:
   test:

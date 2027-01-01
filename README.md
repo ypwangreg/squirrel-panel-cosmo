@@ -81,7 +81,7 @@ session, or from another site, are refused. It ends by itself ten minutes after 
 | Linux ARM64 | starts and reads the settings (under qemu) |
 | LiberNT (NT, x86-64) | starts from `cmd`, opens the browser, serves the page to Chrome 159, writes `weasel.custom.yaml`, ends with Ctrl+C. Without Weasel, so deploying was not tried; package downloads neither |
 | iOS 26.6 (arm64, a virtual research iPhone) | a build of its own, see below: starts, serves the page to Safari, writes `squirrel.custom.yaml`. As root, on a test folder |
-| macOS 15.8 and 26.7, Apple Silicon and Intel | all checks (GitHub's Macs, `.github/workflows/macos.yml`), Safari and Chrome, and the real Squirrel 1.1.2: a changed page size was deployed and built. Typing with Squirrel afterwards was not tried |
+| macOS 15.8 and 26.7, Apple Silicon and Intel | starts, serves the page to Safari and Chrome, and works with the real Squirrel 1.1.2: a changed page size was deployed and built (on GitHub's Macs, `.github/workflows/macos.yml`). Typing with Squirrel afterwards was not tried |
 | Microsoft's Windows, BSD | **not tested.** The paths and commands for Weasel come from its sources |
 | Reload of a running fcitx5 or ibus | **not tested** |
 | Installing the grammar model (384 MB) | **not tested** from end to end |
