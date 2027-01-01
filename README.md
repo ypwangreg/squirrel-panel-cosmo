@@ -80,7 +80,8 @@ original's strings and `tools/strings.json`; `tools/make_pinyin.py` makes `data/
 ## Credits and licences
 
 GPL-3.0 (`LICENSE`), as the original. Design, texts, correction rules, colour schemes, logo and the Amethyst correction are by
-Mr. Dawolf / 大狼 ([wolfprince12](https://github.com/wolfprince12/squirrel-Panel)) and its contributors (TriFecta / thesadbee among them). `data/squirrel.yaml` and
+Mr. Dawolf / 大狼 ([wolfprince12](https://github.com/wolfprince12/squirrel-Panel)) and its contributors. The idea of editing YAML line by line came to it from
+[TriFecta](https://github.com/thesadbee/TriFecta) by thesadbee (GPL-3.0). `data/squirrel.yaml` and
 `data/weasel.yaml` come from Squirrel and Weasel (GPL-3.0), `data/pinyin.txt` from Unicode's Unihan database (Unicode License),
 `tests/ice/` from [Rime Ice](https://github.com/iDvel/rime-ice) (GPL-3.0). libyaml and miniz (MIT) are in `third_party/`.
 Not affiliated with the RIME project.
