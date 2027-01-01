@@ -9,6 +9,10 @@ run unchanged on Linux, macOS, Windows and the BSDs, on x86-64 and ARM64. The pa
 
 *The program running on [LiberNT](https://github.com/libernt/libernt), an open-source NT system, in a virtual machine.*
 
+![The Schemas page in Chrome on Ubuntu, with fcitx5-rime](docs/linux-schemas.png)
+
+*On Linux (Ubuntu) with fcitx5-rime.*
+
 | Input method | System | Settings file |
 |---|---|---|
 | Squirrel 鼠须管 | macOS | `squirrel.custom.yaml` |
