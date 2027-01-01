@@ -1,0 +1,52 @@
+# The released squirrel-panel.com on real macOS, with the real Squirrel.
+name: macOS
+on:
+  workflow_dispatch:
+  push: { branches: [macos] }
+permissions: { contents: read }
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, macos-15-intel, macos-26, macos-26-intel] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env: { TAG: v2.0.5-cosmo.1, SQUIRREL: 1.1.2, SQUIRREL_SHA: 614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the release
+        run: |
+          sw_vers; uname -m; mkdir -p o shots; cd o
+          for f in squirrel-panel.com SHA256SUMS; do curl -sSfLO "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$f"; done
+          grep 'panel.com$' SHA256SUMS | shasum -a 256 -c; chmod +x squirrel-panel.com
+      - name: Start
+        run: time sh o/squirrel-panel.com --version; time o/squirrel-panel.com --version
+      - name: From outside
+        if: always()
+        run: sh tests/check.sh
+      - name: The page in Chrome
+        if: always()
+        run: node tests/ui_check.mjs o/squirrel-panel.com shots/ui
+      - name: Install Squirrel
+        if: always()
+        run: |
+          curl -sSfL -o /tmp/s.pkg "https://github.com/rime/squirrel/releases/download/$SQUIRREL/Squirrel-$SQUIRREL.pkg"
+          echo "$SQUIRREL_SHA  /tmp/s.pkg" | shasum -a 256 -c
+          sudo installer -pkg /tmp/s.pkg -target /; ls "/Library/Input Methods/Squirrel.app/Contents/MacOS"; ls -la ~/Library/Rime || true; pgrep -l Squirrel || true
+      - name: Change a setting in the real Rime folder and deploy
+        if: always()
+        run: |
+          P="sh o/squirrel-panel.com"
+          $P --api /api/state '{}' | head -c 700; echo
+          pgrep Squirrel || open "/Library/Input Methods/Squirrel.app"; sleep 3; pgrep -l Squirrel || true
+          $P --api /api/file/write '{"file":"default.custom.yaml","text":"patch:\n  menu/page_size: 7\n"}'; echo
+          $P --api /api/deploy '{}'; echo
+          for i in $(seq 40); do grep -q 'page_size: 7' ~/Library/Rime/build/default.yaml 2>/dev/null && break; sleep 1; done
+          ls -la ~/Library/Rime ~/Library/Rime/build; grep page_size ~/Library/Rime/build/default.yaml; grep -q 'page_size: 7' ~/Library/Rime/build/default.yaml
+      - name: Start as a user does, with a picture
+        if: always()
+        run: |
+          (sh o/squirrel-panel.com > /tmp/out 2>&1 &) ; sleep 20; sed 's/#.*/#.../' /tmp/out; screencapture -x shots/desktop.png; ls -la shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ matrix.os }}", path: shots }
