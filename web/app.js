@@ -72,10 +72,10 @@ function say(msg, bad) { note = msg; noteBad = !!bad; foot(); }
 async function doing(fn) { try { return await fn(); } catch (e) { if (typeof e !== "string") { console.error(e); e = String(e); } say(errText(e), true); return undefined; } }
 
 const dirty = () => S && (!same(S.settings, E.settings) || !same(S.ice, E.ice));
-async function load(keep) {
-  const old = E;
-  S = await call("state");
-  E = keep && old ? old : { settings: copy(S.settings), ice: copy(S.ice) };
+async function load(keep) {  // keep: undefined = what the files say; false = unless something was edited, even while this was on its way
+  const s = await call("state"), old = keep || (keep === false && dirty()) ? E : null;
+  S = s;
+  E = old || { settings: copy(S.settings), ice: copy(S.ice) };
   cache = {};
 }
 let cache = {};
@@ -89,8 +89,8 @@ async function watch(done) {  // follows the running job until it ends
     let j; try { j = await call("job"); } catch (e) { busy = false; $("job").replaceChildren(); return say(errText(e), true); }
     const last = j.log.at(-1);
     if (j.running) { $("job").replaceChildren(h("b", null, last ? errText(last) : t("status.deploying")), h("progress", { style: { width: "100%" } }), j.bytes > 0 ? h("div.dim", null, (j.bytes / 1e6).toFixed(1) + " MB") : ""); await new Promise((r) => setTimeout(r, 400)); continue; }
+    await doing(async () => { await load(false); });
     busy = false; $("job").replaceChildren();
-    await doing(async () => { await load(dirty()); });
     const r = j.result || {};
     lastDeploy = r;
     if (j.error) say(errText(j.error), true);
@@ -107,12 +107,12 @@ let lastDeploy = null;
 async function apply() {
   say(t("status.saving"));
   await doing(async () => {
-    const r = await call("apply", { settings: E.settings, ice: E.ice });
-    S.settings = copy(E.settings); S.ice = copy(E.ice);
+    const sent = { settings: copy(E.settings), ice: copy(E.ice) }, r = await call("apply", sent);
+    Object.assign(S, sent);  // not E: it may have been edited meanwhile
     await watch(r.changed ? "" : t("status.loaded"));
   });
 }
-const act = (path, body, msg, deploy) => doing(async () => { await call(path, body); if (deploy) { await call("deploy"); await watch(msg); } else { await load(dirty()); say(msg || ""); render(); } });
+const act = (path, body, msg, deploy) => doing(async () => { await call(path, body); if (deploy) { await call("deploy"); await watch(msg); } else { await load(false); say(msg || ""); render(); } });
 async function preview() {
   const r = await doing(() => call("preview", { settings: E.settings, ice: E.ice }));
   if (!r) return;

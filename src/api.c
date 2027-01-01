@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-const char kVersion[] = "2.0.5-cosmo.1";
+const char kVersion[] = "2.0.5-cosmo.2";
 bool g_quit;
 
 // ---- the one long task that may run beside the page

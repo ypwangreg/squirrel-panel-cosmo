@@ -32,7 +32,12 @@ run unchanged on Linux, macOS, Windows and the BSDs, on x86-64 and ARM64. The pa
     squirrel-panel.com           # Windows
 
 From an interactive shell `./squirrel-panel.com` works too. Some programs (a desktop launcher, Python's `subprocess`) cannot start
-this file format by themselves: let them run `sh squirrel-panel.com`. `--help` lists the options. Useful ones:
+this file format by themselves: let them run `sh squirrel-panel.com`. `--help` lists the options.
+
+On Apple Silicon the first start compiles a small loader, which needs Apple's command line tools (`xcode-select --install`). Download with
+`curl -LO` there: macOS may refuse a file downloaded by a browser until it is allowed under Privacy & Security.
+
+Useful options:
 
 - `--user-dir FOLDER` works on a copy of your configuration, and never tells an input method to reload
 - `--frontend squirrel|weasel|fcitx5|ibus` when several are installed
