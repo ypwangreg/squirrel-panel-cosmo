@@ -86,7 +86,11 @@ iOS does not start the `.com` file, so there is a build of its own, `squirrel-pa
 (`./squirrel-panel --user-dir FOLDER --no-browser`, then the address in Safari) and **not on a normal iPhone**. It offers Squirrel's
 settings; there is no support for an iOS keyboard yet.
 
-<img src="docs/ios-panel.png" width="300" alt="The panel in Safari on iOS">
+<img src="docs/ios-panel.png" width="300" alt="The panel in Safari on iOS"> <img src="docs/ios-songyan.png" width="300" alt="Typing nihao with the Songyan keyboard on iOS">
+
+Left: the panel in Safari. Right: typing with Rime on the same virtual iPhone, with [Songyan (松烟)](https://github.com/Suzukaa-a/songyan-ios),
+an open-source Rime keyboard for iOS. Songyan is a separate project (GPL-3.0) and is not part of this one; get it from its own page. This
+panel does not edit its settings.
 
 ## Build
 
