@@ -67,6 +67,7 @@ session, or from another site, are refused. It ends by itself ten minutes after 
 | Linux x86-64 (Alpine, Debian 12, Fedora) | starts, reads the settings, serves the page (in containers) |
 | Linux ARM64 | starts and reads the settings (under qemu) |
 | LiberNT (NT, x86-64) | starts from `cmd`, opens the browser, serves the page to Chrome 159, writes `weasel.custom.yaml`, ends with Ctrl+C. Without Weasel, so deploying was not tried; package downloads neither |
+| iOS 26.6 (arm64, a virtual research iPhone) | a build of its own, see below: starts, serves the page to Safari, writes `squirrel.custom.yaml`. As root, on a test folder |
 | Microsoft's Windows, macOS, BSD | **not tested.** The paths and commands for Squirrel and Weasel come from their sources |
 | Reload of a running fcitx5 or ibus | **not tested** |
 | Installing the grammar model (384 MB) | **not tested** from end to end |
@@ -77,6 +78,15 @@ What it wrote on LiberNT, seen from `cmd`:
 
 LiberNT looks for a program's Windows header in the first 64 KB only, and Cosmopolitan's linker puts it just behind them.
 `tools/pe_early.c` copies it to the front as the last step of the build.
+
+### iOS (experimental)
+
+iOS does not start the `.com` file, so there is a build of its own, `squirrel-panel-ios-arm64.tar.gz`, made from the same source by
+`tools/build_ios.sh`. It is a command-line program signed ad hoc, not an app: it runs on a jailbroken or research iPhone
+(`./squirrel-panel --user-dir FOLDER --no-browser`, then the address in Safari) and **not on a normal iPhone**. It offers Squirrel's
+settings; there is no support for an iOS keyboard yet.
+
+<img src="docs/ios-panel.png" width="300" alt="The panel in Safari on iOS">
 
 ## Build
 
